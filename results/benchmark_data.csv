@@ -1,0 +1,5 @@
+Algorithm,Runs,Avg_Hash_Time_ms,Std_Hash_Time_ms,Avg_Verify_Time_ms,Throughput_Hashes_per_sec,Est_Memory_MB
+Argon2id,30,79.6082,9.5718,78.5189,12.56,64.0
+Scrypt,30,61.7283,1.2202,61.4304,16.2,16.0
+PBKDF2-SHA256,30,67.0368,16.959,67.2762,14.92,0.0
+Unsalted SHA-256,500,0.0037,0.0013,0.0027,271812.95,0.0
