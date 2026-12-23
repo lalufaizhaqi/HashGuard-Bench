@@ -19,7 +19,6 @@ from src.algorithms import (
 
 
 def measure_algorithm(name, hash_fn, verify_fn, password, runs=20, algo_mem_mb=0.0):
-    # Warm-up 1x agar inisialisasi library tidak mengotori pengukuran
     sample_hash = hash_fn(password)
     verify_fn(password, sample_hash)
 
@@ -48,7 +47,6 @@ def measure_algorithm(name, hash_fn, verify_fn, password, runs=20, algo_mem_mb=0
     avg_verify_ms = statistics.mean(verify_times_ms)
     throughput = 1000.0 / avg_hash_ms if avg_hash_ms > 0 else 0.0
 
-    # Gabungkan alokasi memori internal C/OpenSSL (Argon2id & Scrypt) + overhead Python
     total_mem_mb = algo_mem_mb + (python_peak_kb / 1024.0)
 
     return {
@@ -82,7 +80,6 @@ def plot_charts(records, filepath):
     x = range(len(names))
     width = 0.35
 
-    # Subplot 1: Latency (Log Scale karena Unsalted SHA-256 jauh lebih cepat dari KDF)
     bars1 = ax1.bar([i - width / 2 for i in x], hash_times, width, label="Hash Time (ms)", color="#2b5c8f")
     bars2 = ax1.bar([i + width / 2 for i in x], verify_times, width, label="Verify Time (ms)", color="#6baed6")
     ax1.set_yscale("log")
@@ -98,7 +95,6 @@ def plot_charts(records, filepath):
         ax1.annotate(f"{val:.2f}", xy=(bar.get_x() + bar.get_width() / 2, val),
                      xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8)
 
-    # Subplot 2: Memory Footprint
     bars3 = ax2.bar(names, memories, width=0.5, color="#3182bd")
     ax2.set_ylabel("Estimated Memory Footprint (MB)")
     ax2.set_title("Memory Hardness Comparison")
@@ -119,11 +115,6 @@ def plot_charts(records, filepath):
 def main():
     password = "CorrectHorseBatteryStaple!2026"
 
-    # Parameter memori teoretis:
-    # Argon2id: memory_cost = 65536 KiB = 64.0 MB
-    # Scrypt  : 128 * N * r = 128 * 16384 * 8 = 16.0 MB
-    # PBKDF2  : ~0 MB (CPU-bound, hanya state SHA-256 kecil)
-    # SHA-256 : ~0 MB (hanya buffer blok 64-byte)
     configs = [
         ("Argon2id", hash_argon2id, verify_argon2id, 30, 64.0),
         ("Scrypt", hash_scrypt, verify_scrypt, 30, 16.0),
