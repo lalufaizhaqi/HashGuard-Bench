@@ -1,4 +1,4 @@
-# Comparative Security & Performance Analysis of Password Hashing Algorithms
+# HashGuard-Bench: Password Hashing Security & Performance Benchmark Suite
 
 Evaluasi fungsional, keamanan, dan performa (*latency*, *throughput*, dan *memory footprint*) terhadap empat skema *password hashing*: **Argon2id**, **Scrypt**, **PBKDF2-SHA256**, dan **Unsalted SHA-256**.
 
